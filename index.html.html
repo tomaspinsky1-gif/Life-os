@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Life OS">
+  <meta name="theme-color" content="#0b1120">
+  <title>Life OS — ניהול עצמי ופיננסי</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgMain: '#0b1120',
+            cardBase: '#131c31',
+            cardInner: '#1a2642',
+            borderLine: '#263554',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+      overscroll-behavior-y: none;
+    }
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #263554;
+      border-radius: 9999px;
+    }
+    .accordion-body {
+      transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+      overflow: hidden;
+    }
+    .accordion-closed {
+      max-height: 0 !important;
+      opacity: 0;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .tap-btn:active {
+      transform: scale(0.97);
+    }
+    .pb-nav-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 12px));
+    }
+    .bottom-bar-safe {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 8px));
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Heebo, -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.top-0{top:0px}.top-24{top:6rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-full{height:100%}.h-6{height:1.5rem}.max-h-\[210px\]{max-height:210px}.min-h-\[34px\]{min-height:34px}.min-h-\[36px\]{min-height:36px}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[42px\]{min-height:42px}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[56px\]{min-height:56px}.min-h-screen{min-height:100vh}.min-h-\[32px\]{min-height:32px}.min-h-\[50px\]{min-height:50px}.min-h-\[54px\]{min-height:54px}.w-2\.5{width:0.625rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-\[100px\]{width:100px}.w-\[115px\]{width:115px}.w-\[62px\]{width:62px}.w-\[82px\]{width:82px}.w-\[90\%\]{width:90%}.w-\[95px\]{width:95px}.w-full{width:100%}.w-6{width:1.5rem}.min-w-\[40px\]{min-width:40px}.min-w-\[42px\]{min-width:42px}.min-w-\[44px\]{min-width:44px}.min-w-0{min-width:0px}.min-w-\[30px\]{min-width:30px}.min-w-\[34px\]{min-width:34px}.min-w-\[36px\]{min-width:36px}.max-w-\[420px\]{max-width:420px}.max-w-\[440px\]{max-width:440px}.max-w-\[480px\]{max-width:480px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-2{--tw-translate-y:-0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-1{gap:0.25rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#10b981\]\/30{border-color:rgb(16 185 129 / 0.3)}.border-\[\#10b981\]\/50{border-color:rgb(16 185 129 / 0.5)}.border-\[\#263554\]{--tw-border-opacity:1;border-color:rgb(38 53 84 / var(--tw-border-opacity, 1))}.border-\[\#263554\]\/60{border-color:rgb(38 53 84 / 0.6)}.border-\[\#263554\]\/70{border-color:rgb(38 53 84 / 0.7)}.border-\[\#263554\]\/80{border-color:rgb(38 53 84 / 0.8)}.border-\[\#38bdf8\]{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-\[\#38bdf8\]\/30{border-color:rgb(56 189 248 / 0.3)}.border-\[\#38bdf8\]\/40{border-color:rgb(56 189 248 / 0.4)}.border-amber-400\/40{border-color:rgb(251 191 36 / 0.4)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-purple-500\/30{border-color:rgb(168 85 247 / 0.3)}.border-purple-500\/40{border-color:rgb(168 85 247 / 0.4)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-\[\#10b981\]\/40{border-color:rgb(16 185 129 / 0.4)}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.bg-\[\#070b14\]{--tw-bg-opacity:1;background-color:rgb(7 11 20 / var(--tw-bg-opacity, 1))}.bg-\[\#0b1120\]{--tw-bg-opacity:1;background-color:rgb(11 17 32 / var(--tw-bg-opacity, 1))}.bg-\[\#0b1120\]\/95{background-color:rgb(11 17 32 / 0.95)}.bg-\[\#10b981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-\[\#10b981\]\/15{background-color:rgb(16 185 129 / 0.15)}.bg-\[\#131c31\]{--tw-bg-opacity:1;background-color:rgb(19 28 49 / var(--tw-bg-opacity, 1))}.bg-\[\#131c31\]\/95{background-color:rgb(19 28 49 / 0.95)}.bg-\[\#1a2642\]{--tw-bg-opacity:1;background-color:rgb(26 38 66 / var(--tw-bg-opacity, 1))}.bg-\[\#1a2642\]\/60{background-color:rgb(26 38 66 / 0.6)}.bg-\[\#1a2642\]\/95{background-color:rgb(26 38 66 / 0.95)}.bg-\[\#38bdf8\]{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-\[\#38bdf8\]\/15{background-color:rgb(56 189 248 / 0.15)}.bg-\[\#38bdf8\]\/20{background-color:rgb(56 189 248 / 0.2)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-purple-500\/15{background-color:rgb(168 85 247 / 0.15)}.bg-purple-500\/20{background-color:rgb(168 85 247 / 0.2)}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-rose-500\/20{background-color:rgb(244 63 94 / 0.2)}.bg-\[\#10b981\]\/20{background-color:rgb(16 185 129 / 0.2)}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#10b981\]{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#38bdf8\]{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono, monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-\[\#052e22\]{--tw-text-opacity:1;color:rgb(5 46 34 / var(--tw-text-opacity, 1))}.text-\[\#062436\]{--tw-text-opacity:1;color:rgb(6 36 54 / var(--tw-text-opacity, 1))}.text-\[\#10b981\]{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-\[\#38bdf8\]{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255 / var(--tw-text-opacity, 1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_10px_\#10b981\]{--tw-shadow:0 0 10px #10b981;--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-lg{--tw-backdrop-blur:blur(16px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-emerald-500\/30 *::selection{background-color:rgb(16 185 129 / 0.3)}.selection\:bg-emerald-500\/30::selection{background-color:rgb(16 185 129 / 0.3)}.hover\:border-\[\#10b981\]\/50:hover{border-color:rgb(16 185 129 / 0.5)}.hover\:border-\[\#38bdf8\]\/50:hover{border-color:rgb(56 189 248 / 0.5)}.hover\:border-amber-400\/50:hover{border-color:rgb(251 191 36 / 0.5)}.hover\:bg-\[\#1a2642\]:hover{--tw-bg-opacity:1;background-color:rgb(26 38 66 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#263554\]:hover{--tw-bg-opacity:1;background-color:rgb(38 53 84 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-500\/30:hover{background-color:rgb(168 85 247 / 0.3)}.hover\:bg-rose-500\/20:hover{background-color:rgb(244 63 94 / 0.2)}.hover\:bg-sky-300:hover{--tw-bg-opacity:1;background-color:rgb(125 211 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#38bdf8\]:hover{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.hover\:text-rose-400:hover{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.focus\:border-\[\#10b981\]:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-\[\#38bdf8\]:focus{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:items-center{align-items:center}}</style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#070b14] text-slate-100 antialiased selection:bg-emerald-500/30">
+
+  <!-- Mobile App Shell -->
+  <div class="w-full max-w-[480px] min-h-screen bg-[#0b1120] border-x border-[#263554]/70 shadow-2xl flex flex-col relative pb-nav-safe">
+
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-b border-[#263554] px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_10px_#10b981] animate-pulse"></span>
+            <h1 class="text-xl font-black tracking-tight text-white">Life OS</h1>
+            <span class="text-[11px] font-bold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 px-2 py-0.5 rounded-full">MOBILE</span>
+          </div>
+          <div id="headerDate" class="text-xs text-slate-400 font-medium mt-0.5">יום רביעי, 16 בדצמבר</div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Digital Clock & Midnight Countdown -->
+          <div class="bg-[#131c31] border border-[#263554] rounded-xl px-2.5 py-1.5 text-left" dir="ltr">
+            <div id="liveClock" class="font-mono text-sm font-bold text-[#38bdf8] leading-none">00:00:00</div>
+            <div id="midnightCountdown" class="text-[10px] text-slate-400 mt-1 text-right" dir="rtl">איפוס בעוד 00:00</div>
+          </div>
+
+          <!-- JSON Backup/Restore Button -->
+          <button type="button" onclick="openBackupModal()" aria-label="גיבוי ושחזור" class="min-w-[44px] min-h-[44px] bg-[#131c31] hover:bg-[#1a2642] border border-[#263554] rounded-xl flex items-center justify-center text-slate-200 tap-btn transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top KPI Summary Strip (3 Cards) -->
+      <div class="grid grid-cols-3 gap-2 mt-3">
+        <!-- KPI 1: Habits Today -->
+        <button type="button" onclick="switchTab('today')" class="bg-[#131c31] border border-[#263554] hover:border-[#10b981]/50 rounded-xl p-2.5 text-center tap-btn transition">
+          <div class="text-[11px] text-slate-400 font-medium">הרגלים היום</div>
+          <div id="kpiHabits" class="text-base font-extrabold text-[#10b981] mt-0.5">0/8</div>
+        </button>
+
+        <!-- KPI 2: Total Liquid -->
+        <button type="button" onclick="switchTab('finance')" class="bg-[#131c31] border border-[#263554] hover:border-[#38bdf8]/50 rounded-xl p-2.5 text-center tap-btn transition">
+          <div class="text-[11px] text-slate-400 font-medium">יתרה נזילה</div>
+          <div id="kpiLiquid" class="text-base font-extrabold text-[#38bdf8] mt-0.5 truncate" dir="ltr">₪5,150</div>
+        </button>
+
+        <!-- KPI 3: Total Savings -->
+        <button type="button" onclick="switchTab('finance')" class="bg-[#131c31] border border-[#263554] hover:border-amber-400/50 rounded-xl p-2.5 text-center tap-btn transition">
+          <div class="text-[11px] text-slate-400 font-medium">קופות חיסכון</div>
+          <div id="kpiSavings" class="text-base font-extrabold text-amber-400 mt-0.5 truncate" dir="ltr">₪17,000</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Non-blocking Toast Banner -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 w-[90%] max-w-[420px]">
+      <div id="toastBox" class="bg-[#1a2642]/95 backdrop-blur-md border border-[#10b981]/50 text-white text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl text-center">
+        הפעולה בוצעה בהצלחה
+      </div>
+    </div>
+
+    <!-- Main Content Feed -->
+    <main class="flex-1 px-3.5 pt-3.5 space-y-4">
+
+      <!-- ===================================================== -->
+      <!-- SECTION 1: היום והרגלים (TODAY & HABITS)               -->
+      <!-- ===================================================== -->
+      <section id="sec-today" class="bg-[#131c31] border border-[#263554] rounded-2xl overflow-hidden shadow-lg">
+        <!-- Accordion Header -->
+        <div onclick="toggleAccordion('today')" class="min-h-[56px] px-4 py-3 bg-[#1a2642]/60 flex items-center justify-between cursor-pointer select-none border-b border-[#263554]/70">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#10b981]/15 border border-[#10b981]/30 flex items-center justify-center text-base">⚡</span>
+            <div>
+              <h2 class="text-base font-bold text-white leading-tight">היום והרגלים</h2>
+              <p class="text-[11px] text-slate-400">מעקב יומי, רצפים 🔥 ואיפוס בחצות</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="habitPctBadge" class="text-xs font-extrabold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 px-2.5 py-1 rounded-full">0%</span>
+            <svg id="chev-today" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Accordion Content -->
+        <div id="body-today" class="accordion-body p-4 space-y-3.5" style="max-height: 3000px;">
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-[#0b1120] rounded-full overflow-hidden border border-[#263554]/60">
+            <div id="habitProgressBar" class="h-full bg-gradient-to-l from-[#10b981] to-[#38bdf8] rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Habits List -->
+          <div id="habitList" class="space-y-2"></div>
+
+          <!-- Add New Habit Form -->
+          <div class="flex gap-2 pt-1">
+            <input id="newHabitInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addHabit();}" placeholder="הוסף הרגל יומי חדש..." class="flex-1 min-h-[44px] bg-[#0b1120] border border-[#263554] rounded-xl px-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981]">
+            <button type="button" onclick="addHabit()" class="min-h-[44px] px-4 bg-[#10b981] hover:bg-emerald-400 text-[#052e22] font-extrabold text-sm rounded-xl tap-btn transition">+ הוסף</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SECTION 2: פיננסים (FINANCE)                          -->
+      <!-- ===================================================== -->
+      <section id="sec-finance" class="bg-[#131c31] border border-[#263554] rounded-2xl overflow-hidden shadow-lg">
+        <!-- Accordion Header -->
+        <div onclick="toggleAccordion('finance')" class="min-h-[56px] px-4 py-3 bg-[#1a2642]/60 flex items-center justify-between cursor-pointer select-none border-b border-[#263554]/70">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/30 flex items-center justify-center text-base">💳</span>
+            <div>
+              <h2 class="text-base font-bold text-white leading-tight">פיננסים ותזרים</h2>
+              <p class="text-[11px] text-slate-400">דיירקט מול מזומן, קופות, תשלומים וחייבים לי</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="financeHeaderBadge" class="text-xs font-extrabold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 px-2.5 py-1 rounded-full" dir="ltr">₪5,150</span>
+            <svg id="chev-finance" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Accordion Content -->
+        <div id="body-finance" class="accordion-body p-4 space-y-5" style="max-height: 4500px;">
+
+          <!-- 2A. Split Balances: Bank/Direct vs Cash -->
+          <div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- Bank / Direct -->
+              <div class="bg-[#1a2642] border border-[#263554] rounded-2xl p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#38bdf8]">🏦 בנק / דיירקט</span>
+                  <button type="button" onclick="openBalanceEditor('bank')" class="text-[11px] font-bold bg-[#0b1120] hover:bg-slate-900 border border-[#263554] text-slate-300 px-2 py-1 rounded-lg tap-btn">עדכן</button>
+                </div>
+                <div id="bankBalanceDisplay" class="text-xl font-black text-white mt-2" dir="ltr">₪4,500</div>
+              </div>
+
+              <!-- Cash -->
+              <div class="bg-[#1a2642] border border-[#263554] rounded-2xl p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#10b981]">💵 מזומן</span>
+                  <button type="button" onclick="openBalanceEditor('cash')" class="text-[11px] font-bold bg-[#0b1120] hover:bg-slate-900 border border-[#263554] text-slate-300 px-2 py-1 rounded-lg tap-btn">עדכן</button>
+                </div>
+                <div id="cashBalanceDisplay" class="text-xl font-black text-white mt-2" dir="ltr">₪650</div>
+              </div>
+            </div>
+
+            <!-- Inline Quick Balance Editor -->
+            <div id="balanceEditorForm" class="hidden mt-2.5 bg-[#0b1120] border border-[#38bdf8]/40 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span id="balanceEditorTitle" class="text-xs font-bold text-[#38bdf8]">עדכון יתרה</span>
+                <button type="button" onclick="closeBalanceEditor()" class="text-xs text-slate-400 hover:text-white px-2">ביטול ✕</button>
+              </div>
+              <div class="flex gap-2">
+                <input id="balanceEditorInput" type="number" step="0.01" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditedBalance();}" class="flex-1 min-h-[42px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-base font-mono font-bold text-white" dir="ltr">
+                <button type="button" onclick="saveEditedBalance()" class="min-h-[42px] px-4 bg-[#38bdf8] text-[#062436] font-extrabold text-xs rounded-xl tap-btn">שמור</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2B. Quick Transaction Logger -->
+          <div class="bg-[#0b1120] border border-[#263554] rounded-2xl p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-slate-300">רישום תנועה מהירה</div>
+
+            <!-- Expense / Income Toggle -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#131c31] p-1 rounded-xl border border-[#263554]">
+              <button type="button" id="btnTypeExp" onclick="setTxType('expense')" class="min-h-[40px] rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30 transition">הוצאה (-)</button>
+              <button type="button" id="btnTypeInc" onclick="setTxType('income')" class="min-h-[40px] rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">הכנסה (+)</button>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex gap-2">
+                <input id="txAmount" type="number" step="0.01" min="0.1" inputmode="decimal" placeholder="סכום (₪)" class="w-[115px] min-h-[44px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-sm font-mono font-bold text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]" dir="ltr">
+                <input id="txDesc" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addTransaction();}" placeholder="על מה? (סופר, דלק, דובה...)" class="flex-1 min-h-[44px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]">
+              </div>
+
+              <div class="flex gap-2">
+                <select id="txSource" class="flex-1 min-h-[44px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-xs font-bold text-white focus:outline-none focus:border-[#38bdf8]">
+                  <option value="bank">🏦 דיירקט / בנק</option>
+                  <option value="cash">💵 מזומן</option>
+                </select>
+                <button type="button" onclick="addTransaction()" class="min-h-[44px] px-5 bg-[#38bdf8] hover:bg-sky-300 text-[#062436] font-extrabold text-sm rounded-xl tap-btn transition">רשום תנועה</button>
+              </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="pt-2">
+              <div class="text-[11px] font-bold text-slate-400 mb-2">תנועות אחרונות (לחיצה על ✕ מבטלת ומחזירה ליתרה)</div>
+              <div id="txList" class="space-y-1.5 max-h-[210px] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- 2C. Savings & Investments -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-1.5">📈 קופות חיסכון והשקעות</h3>
+              <span id="savingsTotalBadge" class="text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full" dir="ltr">₪17,000</span>
+            </div>
+
+            <div id="savingsList" class="space-y-2"></div>
+
+            <!-- Inline Adjust Saving Input -->
+            <div id="savingAdjustForm" class="hidden bg-[#0b1120] border border-amber-400/40 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-2">
+                <span id="savingAdjustTitle" class="text-xs font-bold text-amber-400">עדכון קופה</span>
+                <button type="button" onclick="closeSavingAdjust()" class="text-xs text-slate-400 hover:text-white">ביטול ✕</button>
+              </div>
+              <div class="flex gap-2">
+                <input id="savingAdjustInput" type="number" step="1" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSavingAdjust();}" placeholder="סכום להוספה או -להורדה" class="flex-1 min-h-[42px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-sm font-mono font-bold text-white" dir="ltr">
+                <button type="button" onclick="submitSavingAdjust()" class="min-h-[42px] px-4 bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl tap-btn">עדכן</button>
+              </div>
+            </div>
+
+            <!-- Add New Saving Fund -->
+            <div class="flex gap-2">
+              <input id="newSavingName" type="text" placeholder="שם קופה חדשה..." class="flex-1 min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-3 text-xs text-white placeholder-slate-500">
+              <input id="newSavingAmount" type="number" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();addSaving();}" placeholder="סכום ₪" class="w-[100px] min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-2.5 text-xs font-mono text-white placeholder-slate-500" dir="ltr">
+              <button type="button" onclick="addSaving()" class="min-w-[42px] min-h-[42px] bg-[#10b981] text-[#052e22] font-black text-base rounded-xl tap-btn">+</button>
+            </div>
+          </div>
+
+          <hr class="border-[#263554]/80">
+
+          <!-- 2D. Installments & Debts -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-1.5">🧾 תשלומים והתחייבויות</h3>
+              <span id="debtTotalBadge" class="text-xs font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-0.5 rounded-full" dir="ltr">יתרה: ₪1,400</span>
+            </div>
+
+            <div id="debtList" class="space-y-2"></div>
+
+            <!-- Add New Installment -->
+            <div class="flex gap-1.5">
+              <input id="newDebtTitle" type="text" placeholder="תיאור התחייבות..." class="flex-1 min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-2.5 text-xs text-white placeholder-slate-500">
+              <input id="newDebtMonthly" type="number" inputmode="decimal" placeholder="חודשי ₪" class="w-[82px] min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-2 text-xs font-mono text-white placeholder-slate-500" dir="ltr">
+              <input id="newDebtCount" type="number" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();addDebt();}" placeholder="תש׳" class="w-[62px] min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-2 text-xs font-mono text-center text-white placeholder-slate-500">
+              <button type="button" onclick="addDebt()" class="min-w-[42px] min-h-[42px] bg-[#10b981] text-[#052e22] font-black text-base rounded-xl tap-btn">+</button>
+            </div>
+          </div>
+
+          <hr class="border-[#263554]/80">
+
+          <!-- 2E. Owed to Me (חייבים לי) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-1.5">💸 חייבים לי</h3>
+              <span id="owedTotalBadge" class="text-xs font-extrabold bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2.5 py-0.5 rounded-full" dir="ltr">₪250</span>
+            </div>
+
+            <div id="owedList" class="space-y-2"></div>
+
+            <!-- Add New Owed Item -->
+            <div class="flex gap-1.5">
+              <input id="newOwedName" type="text" placeholder="מי חייב ועל מה..." class="flex-1 min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-3 text-xs text-white placeholder-slate-500">
+              <input id="newOwedAmount" type="number" inputmode="decimal" onkeydown="if(event.key==='Enter'){event.preventDefault();addOwed();}" placeholder="סכום ₪" class="w-[95px] min-h-[42px] bg-[#0b1120] border border-[#263554] rounded-xl px-2.5 text-xs font-mono text-white placeholder-slate-500" dir="ltr">
+              <button type="button" onclick="addOwed()" class="min-w-[42px] min-h-[42px] bg-purple-500 text-white font-black text-base rounded-xl tap-btn">+</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SECTION 3: קניות ותחזוקה (SHOPPING & MAINTENANCE)      -->
+      <!-- ===================================================== -->
+      <section id="sec-ops" class="bg-[#131c31] border border-[#263554] rounded-2xl overflow-hidden shadow-lg">
+        <!-- Accordion Header -->
+        <div onclick="toggleAccordion('ops')" class="min-h-[56px] px-4 py-3 bg-[#1a2642]/60 flex items-center justify-between cursor-pointer select-none border-b border-[#263554]/70">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-base">🛒</span>
+            <div>
+              <h2 class="text-base font-bold text-white leading-tight">קניות ותחזוקה</h2>
+              <p class="text-[11px] text-slate-400">רשימת קניות מסווגת ומעקב יונדאי i20 ודובה</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="opsHeaderBadge" class="text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full">4 לקנייה</span>
+            <svg id="chev-ops" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="transform: rotate(0deg);">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Accordion Content -->
+        <div id="body-ops" class="accordion-body p-4 space-y-5" style="max-height: 3500px;">
+
+          <!-- 3A. Categorized Shopping List -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">רשימת קניות</h3>
+              <button type="button" onclick="clearCheckedShopping()" class="min-h-[34px] px-3 bg-[#1a2642] hover:bg-rose-500/20 border border-[#263554] text-xs font-bold text-slate-300 hover:text-rose-300 rounded-xl tap-btn transition">נקה שנקנו</button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="shopFilterPills" class="flex gap-1.5 overflow-x-auto pb-1">
+              <button type="button" onclick="setShopFilter('הכל', this)" class="shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-extrabold bg-[#38bdf8]/20 border border-[#38bdf8] text-[#38bdf8] whitespace-nowrap tap-btn">הכל</button>
+              <button type="button" onclick="setShopFilter('סופר', this)" class="shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-bold bg-[#1a2642] border border-[#263554] text-slate-400 whitespace-nowrap tap-btn">סופר</button>
+              <button type="button" onclick="setShopFilter('דובה 🐾', this)" class="shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-bold bg-[#1a2642] border border-[#263554] text-slate-400 whitespace-nowrap tap-btn">דובה 🐾</button>
+              <button type="button" onclick="setShopFilter('בית ופארם', this)" class="shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-bold bg-[#1a2642] border border-[#263554] text-slate-400 whitespace-nowrap tap-btn">בית ופארם</button>
+            </div>
+
+            <!-- Shopping Items -->
+            <div id="shoppingList" class="space-y-2"></div>
+
+            <!-- Quick Add Shopping Item -->
+            <div class="flex gap-1.5 pt-1">
+              <input id="newShopItem" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();addShoppingItem();}" placeholder="מה צריך לקנות?" class="flex-1 min-h-[44px] bg-[#0b1120] border border-[#263554] rounded-xl px-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#10b981]">
+              <select id="newShopCat" class="w-[115px] min-h-[44px] bg-[#0b1120] border border-[#263554] rounded-xl px-2 text-xs font-bold text-white">
+                <option value="סופר">סופר</option>
+                <option value="דובה 🐾">דובה 🐾</option>
+                <option value="בית ופארם">בית ופארם</option>
+              </select>
+              <button type="button" onclick="addShoppingItem()" class="min-w-[44px] min-h-[44px] bg-[#10b981] text-[#052e22] font-black text-lg rounded-xl tap-btn">+</button>
+            </div>
+          </div>
+
+          <hr class="border-[#263554]/80">
+
+          <!-- 3B. Periodic Maintenance Tracker -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">🛠️ תחזוקה מחזורית</h3>
+              <span class="text-[11px] font-bold bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 px-2.5 py-0.5 rounded-full">מעקב אוטומטי</span>
+            </div>
+
+            <div id="maintList" class="space-y-2"></div>
+
+            <!-- Add Maintenance Task -->
+            <div class="flex gap-1.5 pt-1">
+              <input id="newMaintTitle" type="text" placeholder="משימה (שטיפת i20 / טיפול...)" class="flex-1 min-h-[44px] bg-[#0b1120] border border-[#263554] rounded-xl px-3 text-xs text-white placeholder-slate-500">
+              <input id="newMaintDays" type="number" inputmode="numeric" min="1" onkeydown="if(event.key==='Enter'){event.preventDefault();addMaint();}" placeholder="כל X ימים" class="w-[95px] min-h-[44px] bg-[#0b1120] border border-[#263554] rounded-xl px-2 text-xs text-center font-mono text-white placeholder-slate-500">
+              <button type="button" onclick="addMaint()" class="min-w-[44px] min-h-[44px] bg-[#10b981] text-[#052e22] font-black text-lg rounded-xl tap-btn">+</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4 Views) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#131c31]/95 backdrop-blur-lg border-t border-[#263554] px-2 pt-2 bottom-bar-safe">
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" onclick="switchTab('all')" id="nav-all" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 bg-[#10b981]/15 text-[#10b981] font-extrabold text-[11px] tap-btn transition">
+          <span class="text-base leading-none">🏠</span>
+          <span>הכל</span>
+        </button>
+        <button type="button" onclick="switchTab('today')" id="nav-today" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white font-bold text-[11px] tap-btn transition">
+          <span class="text-base leading-none">⚡</span>
+          <span>היום</span>
+        </button>
+        <button type="button" onclick="switchTab('finance')" id="nav-finance" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white font-bold text-[11px] tap-btn transition">
+          <span class="text-base leading-none">💳</span>
+          <span>פיננסים</span>
+        </button>
+        <button type="button" onclick="switchTab('ops')" id="nav-ops" class="nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white font-bold text-[11px] tap-btn transition">
+          <span class="text-base leading-none">🛒</span>
+          <span>קניות ותחזוקה</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- JSON Backup & Restore Modal (HIDDEN BY DEFAULT) -->
+    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+      <div class="w-full max-w-[440px] bg-[#131c31] border border-[#263554] rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-white">💾 גיבוי וסנכרון נתונים</h3>
+          <button type="button" onclick="closeBackupModal()" class="min-w-[40px] min-h-[40px] rounded-xl bg-[#1a2642] text-slate-300 flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          כל השינויים נשמרים אוטומטית בדפדפן. כאן תוכל להעתיק או להוריד קובץ JSON כדי להעביר נתונים בין המחשב לאייפון:
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="copyBackupJSON()" class="min-h-[44px] bg-[#10b981] text-[#052e22] font-extrabold text-xs rounded-xl tap-btn">📋 העתק JSON</button>
+          <button type="button" onclick="downloadBackupJSON()" class="min-h-[44px] bg-[#38bdf8] text-[#062436] font-extrabold text-xs rounded-xl tap-btn">⬇️ הורד קובץ גיבוי</button>
+        </div>
+
+        <button type="button" onclick="copyStandaloneHTML()" class="w-full min-h-[44px] bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 font-extrabold text-xs rounded-xl tap-btn">📱 העתק אפליקציה מלאה (עם הנתונים שלך) למסך הבית</button>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-slate-300">שחזור נתונים (הדבק כאן טקסט JSON):</label>
+          <textarea id="backupTextarea" rows="4" class="w-full bg-[#0b1120] border border-[#263554] rounded-xl p-3 text-xs font-mono text-slate-200 focus:outline-none focus:border-[#38bdf8]" dir="ltr"></textarea>
+          <button type="button" onclick="restoreBackupJSON()" class="w-full min-h-[44px] bg-[#1a2642] hover:bg-[#263554] border border-[#38bdf8]/40 text-[#38bdf8] font-extrabold text-xs rounded-xl tap-btn">📥 שחזר נתונים מהטקסט</button>
+        </div>
+
+        <div class="pt-2 border-t border-[#263554] flex items-center justify-between">
+          <span class="text-xs text-slate-500">איפוס מלא לברירת מחדל:</span>
+          <button type="button" id="btnResetDefaults" onclick="handleResetDefaults()" class="min-h-[38px] px-3.5 bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl tap-btn">אפס נתונים</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tomas_life_os_mobile_v2';
+    const BAKED_DATA = null;
+
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getDefaultState() {
+      const today = getTodayStr();
+      return {
+        lastDate: today,
+        activeTab: 'all',
+        collapsed: { today: false, finance: false, ops: false },
+        habits: [
+          { id: 1, text: 'מים + מלח אטלנטי + לימון + קריאטין (בוקר)', done: false, streak: 1 },
+          { id: 2, text: 'זרעי צ׳יה + שמן זית + מולטי, אומגה 3 וכורכומין', done: false, streak: 1 },
+          { id: 3, text: '10 דק׳ סקוואטים עמוקים + 5 דק׳ תלייה על מתח', done: false, streak: 1 },
+          { id: 4, text: '5 דק׳ קפיצה בחבל + 60 שכיבות סמיכה', done: false, streak: 1 },
+          { id: 5, text: 'נשימות 4-4 / מיינדפולנס לוויסות', done: false, streak: 1 },
+          { id: 6, text: 'טיול מובנה עם דובה + תרגול רגלי', done: false, streak: 1 },
+          { id: 7, text: 'היגיינת ערב (חוט דנטלי + מנקה לשון + CeraVe)', done: false, streak: 1 },
+          { id: 8, text: '320 מ״ג מגנזיום ביסגליצינאט לפני שינה', done: false, streak: 1 }
+        ],
+        finance: {
+          bank: 4500,
+          cash: 650,
+          transactions: [],
+          savings: [
+            { id: 1, name: 'קופת גמל להשקעה', amount: 12000 },
+            { id: 2, name: 'קרן חירום נזילה', amount: 5000 }
+          ],
+          debts: [
+            { id: 1, title: 'ביטוח / תשלום קבוע', monthly: 350, remaining: 4 }
+          ],
+          owed: [
+            { id: 1, name: 'הלוואה לחבר / החזר הוצאה', amount: 250 }
+          ]
+        },
+        shopping: [
+          { id: 1, text: 'חזה עוף / טונה במים', cat: 'סופר', done: false },
+          { id: 2, text: 'טחינה גולמית מלאה + סילאן', cat: 'סופר', done: false },
+          { id: 3, text: 'חטיפי אילוף ושקיות', cat: 'דובה 🐾', done: false },
+          { id: 4, text: 'קיסמי חוט דנטלי', cat: 'בית ופארם', done: false }
+        ],
+        maintenance: [
+          { id: 1, title: 'בדיקת לחץ אוויר בצמיגים — יונדאי i20', everyDays: 14, lastDone: today },
+          { id: 2, title: 'בדיקת שמן מנוע ונוזל קירור — יונדאי i20', everyDays: 30, lastDone: today },
+          { id: 3, title: 'טיפול מונע פרעושים וקרציות — דובה', everyDays: 30, lastDone: today }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentTxType = 'expense';
+    let currentShopFilter = 'הכל';
+    let editingBalanceType = null;
+    let adjustingSavingId = null;
+    let editingHabitId = null;
+    let habitReorderMode = false;
+    let resetArmed = false;
+
+    function loadState() {
+      const def = getDefaultState();
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {}
+      try {
+        if (!raw && window.name && window.name.startsWith('LIFEOS:')) {
+          raw = window.name.slice(7);
+        }
+      } catch (e) {}
+      if (!raw && BAKED_DATA) {
+        raw = typeof BAKED_DATA === 'string' ? BAKED_DATA : JSON.stringify(BAKED_DATA);
+      }
+      if (!raw) return def;
+      try {
+        const parsed = JSON.parse(raw);
+        return {
+          ...def,
+          ...parsed,
+          collapsed: { ...def.collapsed, ...(parsed.collapsed || {}) },
+          finance: { ...def.finance, ...(parsed.finance || {}) }
+        };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    function saveState() {
+      const serialized = JSON.stringify(state);
+      try {
+        localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {}
+      try {
+        window.name = 'LIFEOS:' + serialized;
+      } catch (e) {}
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = `bg-[#1a2642]/95 backdrop-blur-md border ${isError ? 'border-rose-500/60 text-rose-200' : 'border-[#10b981]/50 text-white'} text-sm font-semibold px-4 py-3 rounded-2xl shadow-2xl text-center`;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function formatNIS(num) {
+      const n = Number(num || 0);
+      const sign = n < 0 ? '-' : '';
+      return sign + '₪' + Math.abs(n).toLocaleString('he-IL', { maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function checkMidnightReset() {
+      const today = getTodayStr();
+      if (state.lastDate !== today) {
+        state.habits = state.habits.map(h => ({
+          ...h,
+          streak: h.done ? (h.streak || 0) + 1 : 0,
+          done: false
+        }));
+        state.lastDate = today;
+        saveState();
+        renderAll();
+        showToast('חצות עבר — ההרגלים היומיים אופסו ליום חדש 🌙');
+      }
+    }
+
+    function updateClock() {
+      checkMidnightReset();
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+      const timeStr = now.toLocaleTimeString('he-IL', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      const diffMins = Math.max(0, Math.floor((midnight - now) / 60000));
+      const hrs = String(Math.floor(diffMins / 60)).padStart(2, '0');
+      const mins = String(diffMins % 60).padStart(2, '0');
+
+      document.getElementById('headerDate').textContent = dateStr;
+      document.getElementById('liveClock').textContent = timeStr;
+      document.getElementById('midnightCountdown').textContent = `איפוס בעוד ${hrs}:${mins}`;
+    }
+
+    function toggleAccordion(secKey) {
+      state.collapsed[secKey] = !state.collapsed[secKey];
+      saveState();
+      applyAccordions();
+    }
+
+    function applyAccordions() {
+      ['today', 'finance', 'ops'].forEach(key => {
+        const body = document.getElementById(`body-${key}`);
+        const chev = document.getElementById(`chev-${key}`);
+        if (!body || !chev) return;
+        if (state.collapsed[key]) {
+          body.classList.add('accordion-closed');
+          chev.style.transform = 'rotate(180deg)';
+        } else {
+          body.classList.remove('accordion-closed');
+          chev.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      const sections = {
+        today: document.getElementById('sec-today'),
+        finance: document.getElementById('sec-finance'),
+        ops: document.getElementById('sec-ops')
+      };
+
+      Object.keys(sections).forEach(k => {
+        if (tab === 'all' || tab === k) {
+          sections[k].classList.remove('hidden');
+          if (tab !== 'all' && state.collapsed[k]) {
+            state.collapsed[k] = false;
+            applyAccordions();
+          }
+        } else {
+          sections[k].classList.add('hidden');
+        }
+      });
+
+      ['all', 'today', 'finance', 'ops'].forEach(k => {
+        const btn = document.getElementById(`nav-${k}`);
+        if (!btn) return;
+        if (k === tab) {
+          btn.className = 'nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 bg-[#10b981]/15 text-[#10b981] font-extrabold text-[11px] tap-btn transition';
+        } else {
+          btn.className = 'nav-btn min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white font-bold text-[11px] tap-btn transition';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================
+    // SECTION 1: HABITS LOGIC
+    // =====================================================
+    function toggleHabit(id) {
+      if (editingHabitId === id || habitReorderMode) return;
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      h.done = !h.done;
+      saveState();
+      renderHabits();
+    }
+
+    function toggleHabitReorderMode() {
+      habitReorderMode = !habitReorderMode;
+      editingHabitId = null;
+      renderHabits();
+    }
+
+    function moveHabit(index, dir, e) {
+      if (e) e.stopPropagation();
+      const targetIndex = index + dir;
+      if (targetIndex < 0 || targetIndex >= state.habits.length) return;
+      const temp = state.habits[index];
+      state.habits[index] = state.habits[targetIndex];
+      state.habits[targetIndex] = temp;
+      saveState();
+      renderHabits();
+    }
+
+    function startEditHabit(id, e) {
+      if (e) e.stopPropagation();
+      editingHabitId = id;
+      renderHabits();
+      setTimeout(() => {
+        const inp = document.getElementById(`edit-habit-inp-${id}`);
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      }, 20);
+    }
+
+    function cancelEditHabit(e) {
+      if (e) e.stopPropagation();
+      editingHabitId = null;
+      renderHabits();
+    }
+
+    function saveEditHabit(id, e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const inp = document.getElementById(`edit-habit-inp-${id}`);
+      if (!inp) return;
+      const newText = inp.value.trim();
+      if (!newText) return;
+      const h = state.habits.find(x => x.id === id);
+      if (h) {
+        h.text = newText;
+        saveState();
+        showToast('ההרגל עודכן בהצלחה ✏️');
+      }
+      editingHabitId = null;
+      renderHabits();
+    }
+
+    function addHabit(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('newHabitInput');
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) {
+        inp.focus();
+        showToast('כתוב קודם את שם ההרגל', true);
+        return;
+      }
+      state.habits.push({ id: Date.now(), text, done: false, streak: 0 });
+      inp.value = '';
+      saveState();
+      renderHabits();
+      showToast('הרגל חדש נוסף לרשימה ⚡');
+    }
+
+    function deleteHabit(id, e) {
+      if (e) e.stopPropagation();
+      state.habits = state.habits.filter(x => x.id !== id);
+      if (editingHabitId === id) editingHabitId = null;
+      saveState();
+      renderHabits();
+    }
+
+    function renderHabits() {
+      const list = document.getElementById('habitList');
+      const total = state.habits.length;
+      const doneCount = state.habits.filter(h => h.done).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('kpiHabits').textContent = `${doneCount}/${total}`;
+      document.getElementById('habitPctBadge').textContent = `${pct}%`;
+      document.getElementById('habitProgressBar').style.width = `${pct}%`;
+
+      if (total === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-2">אין הרגלים מוגדרים עדיין — הוסף אחד למטה 👇</p>`;
+        return;
+      }
+
+      const toolbarHtml = `
+        <div class="flex items-center justify-between pb-1">
+          <span class="text-[11px] text-slate-400">${habitReorderMode ? 'השתמש בחצים לשינוי הסדר:' : 'לחיצה מסמנת ביצוע • ✏️ לעריכה'}</span>
+          <button type="button" onclick="toggleHabitReorderMode()" class="min-h-[32px] px-2.5 rounded-xl text-[11px] font-extrabold border transition tap-btn ${habitReorderMode ? 'bg-[#38bdf8] text-[#062436] border-[#38bdf8]' : 'bg-[#0b1120] text-slate-300 border-[#263554] hover:border-[#38bdf8]/50'}">
+            ${habitReorderMode ? '✓ סיום סידור' : '⇅ סדר רשימה'}
+          </button>
+        </div>
+      `;
+
+      const itemsHtml = state.habits.map((h, idx) => {
+        const displayStreak = (h.streak || 0) + (h.done ? 1 : 0);
+
+        if (editingHabitId === h.id) {
+          return `
+            <div onclick="event.stopPropagation()" class="bg-[#0b1120] border border-[#38bdf8] rounded-2xl p-3 space-y-2">
+              <input id="edit-habit-inp-${h.id}" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditHabit(${h.id});}" value="${escapeHtml(h.text)}" class="w-full min-h-[42px] bg-[#131c31] border border-[#263554] rounded-xl px-3 text-sm font-bold text-white focus:outline-none focus:border-[#10b981]" />
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="cancelEditHabit(event)" class="min-h-[36px] px-3 bg-[#1a2642] text-slate-300 text-xs font-bold rounded-xl tap-btn">ביטול</button>
+                <button type="button" onclick="saveEditHabit(${h.id}, event)" class="min-h-[36px] px-4 bg-[#10b981] text-[#052e22] text-xs font-extrabold rounded-xl tap-btn">שמור שינוי</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const rightControls = habitReorderMode
+          ? `
+            <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+              <button type="button" onclick="moveHabit(${idx}, -1, event)" ${idx === 0 ? 'disabled' : ''} aria-label="הזז למעלה" class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-[#0b1120] border border-[#263554] text-slate-200 disabled:opacity-30 tap-btn font-bold">↑</button>
+              <button type="button" onclick="moveHabit(${idx}, 1, event)" ${idx === total - 1 ? 'disabled' : ''} aria-label="הזז למטה" class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-[#0b1120] border border-[#263554] text-slate-200 disabled:opacity-30 tap-btn font-bold">↓</button>
+              <button type="button" onclick="deleteHabit(${h.id}, event)" aria-label="מחק הרגל" class="min-w-[34px] min-h-[36px] flex items-center justify-center text-slate-500 hover:text-rose-400 rounded-xl">✕</button>
+            </div>
+          `
+          : `
+            <div class="flex items-center gap-0.5 shrink-0" onclick="event.stopPropagation()">
+              <button type="button" onclick="startEditHabit(${h.id}, event)" aria-label="ערוך הרגל" class="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-[#38bdf8] rounded-xl tap-btn text-xs">✏️</button>
+              <button type="button" onclick="deleteHabit(${h.id}, event)" aria-label="מחק הרגל" class="min-w-[34px] min-h-[36px] flex items-center justify-center text-slate-500 hover:text-rose-400 rounded-xl tap-btn">✕</button>
+            </div>
+          `;
+
+        return `
+          <div onclick="toggleHabit(${h.id})" class="min-h-[54px] flex items-center justify-between gap-2 bg-[#1a2642] border ${h.done ? 'border-[#10b981]/40 opacity-70' : 'border-[#263554]'} rounded-2xl px-3.5 py-2.5 cursor-pointer tap-btn transition">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 font-black text-sm transition ${h.done ? 'bg-[#10b981] border-[#10b981] text-[#052e22]' : 'border-slate-500 bg-[#0b1120]'}">
+                ${h.done ? '✓' : ''}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold leading-snug ${h.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(h.text)}</div>
+                <div class="text-[11px] text-amber-400 font-semibold mt-0.5">🔥 רצף: ${displayStreak} ימים</div>
+              </div>
+            </div>
+            ${rightControls}
+          </div>
+        `;
+      }).join('');
+
+      list.innerHTML = toolbarHtml + itemsHtml;
+    }
+
+    // =====================================================
+    // SECTION 2: FINANCE LOGIC
+    // =====================================================
+    function openBalanceEditor(type) {
+      editingBalanceType = type;
+      const form = document.getElementById('balanceEditorForm');
+      const title = document.getElementById('balanceEditorTitle');
+      const inp = document.getElementById('balanceEditorInput');
+      title.textContent = type === 'bank' ? 'עדכון יתרת בנק / דיירקט (₪):' : 'עדכון יתרת מזומן (₪):';
+      inp.value = state.finance[type] || 0;
+      form.classList.remove('hidden');
+      inp.focus();
+    }
+
+    function closeBalanceEditor() {
+      editingBalanceType = null;
+      document.getElementById('balanceEditorForm').classList.add('hidden');
+    }
+
+    function saveEditedBalance(e) {
+      if (e) e.preventDefault();
+      if (!editingBalanceType) return;
+      const val = parseFloat(document.getElementById('balanceEditorInput').value);
+      if (!isNaN(val)) {
+        state.finance[editingBalanceType] = val;
+        saveState();
+        renderFinance();
+        showToast('היתרה עודכנה בהצלחה');
+      }
+      closeBalanceEditor();
+    }
+
+    function setTxType(type) {
+      currentTxType = type;
+      const expBtn = document.getElementById('btnTypeExp');
+      const incBtn = document.getElementById('btnTypeInc');
+      if (type === 'expense') {
+        expBtn.className = 'min-h-[40px] rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30 transition';
+        incBtn.className = 'min-h-[40px] rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      } else {
+        incBtn.className = 'min-h-[40px] rounded-lg text-xs font-extrabold bg-[#10b981]/20 text-[#10b981] border border-[#10b981]/30 transition';
+        expBtn.className = 'min-h-[40px] rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      }
+    }
+
+    function addTransaction(e) {
+      if (e) e.preventDefault();
+      const amtInp = document.getElementById('txAmount');
+      const descInp = document.getElementById('txDesc');
+      const srcInp = document.getElementById('txSource');
+
+      const amount = parseFloat(amtInp.value);
+      if (isNaN(amount) || amount <= 0) {
+        amtInp.focus();
+        showToast('הזן סכום תקין', true);
+        return;
+      }
+
+      const source = srcInp.value;
+      const desc = descInp.value.trim() || (currentTxType === 'expense' ? 'הוצאה כללית' : 'הכנסה');
+
+      if (currentTxType === 'expense') {
+        state.finance[source] = (state.finance[source] || 0) - amount;
+      } else {
+        state.finance[source] = (state.finance[source] || 0) + amount;
+      }
+
+      state.finance.transactions.unshift({
+        id: Date.now(),
+        type: currentTxType,
+        amount,
+        desc,
+        source,
+        date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' })
+      });
+      if (state.finance.transactions.length > 30) state.finance.transactions.pop();
+
+      amtInp.value = '';
+      descInp.value = '';
+      saveState();
+      renderFinance();
+      showToast(`${currentTxType === 'expense' ? 'הוצאה' : 'הכנסה'} נרשמה (${formatNIS(amount)})`);
+    }
+
+    function deleteTransaction(id) {
+      const tx = state.finance.transactions.find(x => x.id === id);
+      if (!tx) return;
+      if (tx.type === 'expense') {
+        state.finance[tx.source] += tx.amount;
+      } else {
+        state.finance[tx.source] -= tx.amount;
+      }
+      state.finance.transactions = state.finance.transactions.filter(x => x.id !== id);
+      saveState();
+      renderFinance();
+      showToast('התנועה בוטלה והיתרה עודכנה');
+    }
+
+    function addSaving(e) {
+      if (e) e.preventDefault();
+      const nameInp = document.getElementById('newSavingName');
+      const amtInp = document.getElementById('newSavingAmount');
+      const name = nameInp.value.trim();
+      const amount = parseFloat(amtInp.value);
+      if (!name || isNaN(amount)) return;
+
+      state.finance.savings.push({ id: Date.now(), name, amount });
+      nameInp.value = '';
+      amtInp.value = '';
+      saveState();
+      renderFinance();
+      showToast('קופת חיסכון נוספה 📈');
+    }
+
+    function openSavingAdjust(id) {
+      const s = state.finance.savings.find(x => x.id === id);
+      if (!s) return;
+      adjustingSavingId = id;
+      document.getElementById('savingAdjustTitle').textContent = `הוסף/הורד מ"${s.name}" (נוכחי: ${formatNIS(s.amount)}):`;
+      const inp = document.getElementById('savingAdjustInput');
+      inp.value = '';
+      document.getElementById('savingAdjustForm').classList.remove('hidden');
+      inp.focus();
+    }
+
+    function closeSavingAdjust() {
+      adjustingSavingId = null;
+      document.getElementById('savingAdjustForm').classList.add('hidden');
+    }
+
+    function submitSavingAdjust(e) {
+      if (e) e.preventDefault();
+      const s = state.finance.savings.find(x => x.id === adjustingSavingId);
+      const delta = parseFloat(document.getElementById('savingAdjustInput').value);
+      if (s && !isNaN(delta)) {
+        s.amount = Math.max(0, (s.amount || 0) + delta);
+        saveState();
+        renderFinance();
+        showToast('קופת החיסכון עודכנה');
+      }
+      closeSavingAdjust();
+    }
+
+    function deleteSaving(id) {
+      state.finance.savings = state.finance.savings.filter(x => x.id !== id);
+      saveState();
+      renderFinance();
+    }
+
+    function addDebt(e) {
+      if (e) e.preventDefault();
+      const titleInp = document.getElementById('newDebtTitle');
+      const monthlyInp = document.getElementById('newDebtMonthly');
+      const countInp = document.getElementById('newDebtCount');
+
+      const title = titleInp.value.trim();
+      const monthly = parseFloat(monthlyInp.value);
+      const remaining = parseInt(countInp.value, 10);
+      if (!title || isNaN(monthly) || isNaN(remaining) || remaining <= 0) return;
+
+      state.finance.debts.push({ id: Date.now(), title, monthly, remaining });
+      titleInp.value = '';
+      monthlyInp.value = '';
+      countInp.value = '';
+      saveState();
+      renderFinance();
+      showToast('התחייבות חדשה נוספה');
+    }
+
+    function payInstallment(id) {
+      const d = state.finance.debts.find(x => x.id === id);
+      if (!d || d.remaining <= 0) return;
+
+      state.finance.bank = (state.finance.bank || 0) - d.monthly;
+      d.remaining -= 1;
+
+      state.finance.transactions.unshift({
+        id: Date.now(),
+        type: 'expense',
+        amount: d.monthly,
+        desc: `תשלום: ${d.title}`,
+        source: 'bank',
+        date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' })
+      });
+
+      if (d.remaining === 0) {
+        state.finance.debts = state.finance.debts.filter(x => x.id !== id);
+        showToast(`הסתיים! כל התשלומים עבור "${d.title}" שולמו 🎉`);
+      } else {
+        showToast(`תשלום ירד מדיירקט (${formatNIS(d.monthly)}) • נותרו ${d.remaining}`);
+      }
+
+      saveState();
+      renderFinance();
+    }
+
+    function deleteDebt(id) {
+      state.finance.debts = state.finance.debts.filter(x => x.id !== id);
+      saveState();
+      renderFinance();
+    }
+
+    function addOwed(e) {
+      if (e) e.preventDefault();
+      const nameInp = document.getElementById('newOwedName');
+      const amtInp = document.getElementById('newOwedAmount');
+      const name = nameInp.value.trim();
+      const amount = parseFloat(amtInp.value);
+      if (!name || isNaN(amount) || amount <= 0) return;
+
+      state.finance.owed.push({ id: Date.now(), name, amount });
+      nameInp.value = '';
+      amtInp.value = '';
+      saveState();
+      renderFinance();
+      showToast('נוסף לרשימת חייבים לי 💸');
+    }
+
+    function settleOwed(id, targetSource) {
+      const item = state.finance.owed.find(x => x.id === id);
+      if (!item) return;
+
+      state.finance[targetSource] = (state.finance[targetSource] || 0) + item.amount;
+      state.finance.transactions.unshift({
+        id: Date.now(),
+        type: 'income',
+        amount: item.amount,
+        desc: `החזר חוב: ${item.name}`,
+        source: targetSource,
+        date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' })
+      });
+
+      state.finance.owed = state.finance.owed.filter(x => x.id !== id);
+      saveState();
+      renderFinance();
+      showToast(`התקבל ${formatNIS(item.amount)} ל${targetSource === 'bank' ? 'דיירקט' : 'מזומן'}!`);
+    }
+
+    function deleteOwed(id) {
+      state.finance.owed = state.finance.owed.filter(x => x.id !== id);
+      saveState();
+      renderFinance();
+    }
+
+    function renderFinance() {
+      const bank = state.finance.bank || 0;
+      const cash = state.finance.cash || 0;
+      const liquid = bank + cash;
+      const savingsTotal = state.finance.savings.reduce((s, x) => s + (x.amount || 0), 0);
+      const debtTotal = state.finance.debts.reduce((s, x) => s + ((x.monthly || 0) * (x.remaining || 0)), 0);
+      const owedTotal = (state.finance.owed || []).reduce((s, x) => s + (x.amount || 0), 0);
+
+      document.getElementById('bankBalanceDisplay').textContent = formatNIS(bank);
+      document.getElementById('cashBalanceDisplay').textContent = formatNIS(cash);
+      document.getElementById('kpiLiquid').textContent = formatNIS(liquid);
+      document.getElementById('kpiSavings').textContent = formatNIS(savingsTotal);
+      document.getElementById('financeHeaderBadge').textContent = formatNIS(liquid);
+      document.getElementById('savingsTotalBadge').textContent = formatNIS(savingsTotal);
+      document.getElementById('debtTotalBadge').textContent = `יתרה: ${formatNIS(debtTotal)}`;
+      document.getElementById('owedTotalBadge').textContent = formatNIS(owedTotal);
+
+      const txList = document.getElementById('txList');
+      if (state.finance.transactions.length === 0) {
+        txList.innerHTML = `<p class="text-[11px] text-slate-500">אין תנועות רשומות עדיין</p>`;
+      } else {
+        txList.innerHTML = state.finance.transactions.slice(0, 10).map(tx => {
+          const isExp = tx.type === 'expense';
+          return `
+            <div class="flex items-center justify-between gap-2 bg-[#131c31] border border-[#263554]/80 rounded-xl px-3 py-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(tx.desc)}</div>
+                <div class="text-[10px] text-slate-400">${tx.date} • ${tx.source === 'bank' ? '🏦 דיירקט' : '💵 מזומן'}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-mono font-extrabold ${isExp ? 'text-rose-400' : 'text-[#10b981]'}" dir="ltr">${isExp ? '-' : '+'}${formatNIS(tx.amount)}</span>
+                <button type="button" onclick="deleteTransaction(${tx.id})" class="min-w-[30px] min-h-[30px] text-slate-500 hover:text-rose-400 text-xs flex items-center justify-center">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const savList = document.getElementById('savingsList');
+      savList.innerHTML = state.finance.savings.map(s => `
+        <div class="flex items-center justify-between gap-2 bg-[#1a2642] border border-[#263554] rounded-2xl px-3.5 py-2.5">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-200 truncate">${escapeHtml(s.name)}</div>
+            <div class="text-base font-black text-amber-400 mt-0.5" dir="ltr">${formatNIS(s.amount)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openSavingAdjust(${s.id})" class="min-h-[36px] px-3 bg-[#0b1120] hover:bg-slate-900 border border-[#263554] text-xs font-bold text-amber-300 rounded-xl tap-btn">± עדכן</button>
+            <button type="button" onclick="deleteSaving(${s.id})" class="min-w-[34px] min-h-[36px] text-slate-500 hover:text-rose-400 flex items-center justify-center">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      const debtList = document.getElementById('debtList');
+      if (state.finance.debts.length === 0) {
+        debtList.innerHTML = `<p class="text-xs text-slate-500">אין תשלומים פתוחים 🎉</p>`;
+      } else {
+        debtList.innerHTML = state.finance.debts.map(d => `
+          <div class="flex items-center justify-between gap-2 bg-[#1a2642] border border-[#263554] rounded-2xl px-3.5 py-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(d.title)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${formatNIS(d.monthly)}/חודש • נותרו <span class="text-rose-300 font-bold">${d.remaining}</span></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="payInstallment(${d.id})" class="min-h-[38px] px-3 bg-[#10b981] hover:bg-emerald-400 text-[#052e22] text-xs font-extrabold rounded-xl tap-btn">שולם + הורד</button>
+              <button type="button" onclick="deleteDebt(${d.id})" class="min-w-[34px] min-h-[38px] text-slate-500 hover:text-rose-400 flex items-center justify-center">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const owedList = document.getElementById('owedList');
+      const owedArr = state.finance.owed || [];
+      if (owedArr.length === 0) {
+        owedList.innerHTML = `<p class="text-xs text-slate-500">אף אחד לא חייב לך כרגע</p>`;
+      } else {
+        owedList.innerHTML = owedArr.map(o => `
+          <div class="flex items-center justify-between gap-2 bg-[#1a2642] border border-[#263554] rounded-2xl px-3.5 py-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(o.name)}</div>
+              <div class="text-sm font-black text-purple-300 mt-0.5" dir="ltr">${formatNIS(o.amount)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="settleOwed(${o.id}, 'bank')" class="min-h-[36px] px-2.5 bg-[#38bdf8]/20 border border-[#38bdf8]/40 text-[#38bdf8] text-[11px] font-extrabold rounded-xl tap-btn">+ לדיירקט</button>
+              <button type="button" onclick="settleOwed(${o.id}, 'cash')" class="min-h-[36px] px-2.5 bg-[#10b981]/20 border border-[#10b981]/40 text-[#10b981] text-[11px] font-extrabold rounded-xl tap-btn">+ למזומן</button>
+              <button type="button" onclick="deleteOwed(${o.id})" class="min-w-[30px] min-h-[36px] text-slate-500 hover:text-rose-400 flex items-center justify-center">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =====================================================
+    // SECTION 3: SHOPPING & MAINTENANCE LOGIC
+    // =====================================================
+    function setShopFilter(cat, btn) {
+      currentShopFilter = cat;
+      document.querySelectorAll('.shop-pill').forEach(p => {
+        p.className = 'shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-bold bg-[#1a2642] border border-[#263554] text-slate-400 whitespace-nowrap tap-btn';
+      });
+      btn.className = 'shop-pill min-h-[36px] px-3.5 rounded-full text-xs font-extrabold bg-[#38bdf8]/20 border border-[#38bdf8] text-[#38bdf8] whitespace-nowrap tap-btn';
+      renderShopping();
+    }
+
+    function toggleShopItem(id) {
+      const item = state.shopping.find(x => x.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderShopping();
+    }
+
+    function addShoppingItem(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('newShopItem');
+      const cat = document.getElementById('newShopCat').value;
+      const text = inp.value.trim();
+      if (!text) return;
+
+      state.shopping.push({ id: Date.now(), text, cat, done: false });
+      inp.value = '';
+      saveState();
+      renderShopping();
+    }
+
+    function clearCheckedShopping() {
+      const before = state.shopping.length;
+      state.shopping = state.shopping.filter(x => !x.done);
+      if (state.shopping.length < before) {
+        saveState();
+        renderShopping();
+        showToast('הפריטים שנקנו נוקו מהרשימה');
+      }
+    }
+
+    function deleteShopItem(id, e) {
+      if (e) e.stopPropagation();
+      state.shopping = state.shopping.filter(x => x.id !== id);
+      saveState();
+      renderShopping();
+    }
+
+    function renderShopping() {
+      const list = document.getElementById('shoppingList');
+      const pendingCount = state.shopping.filter(x => !x.done).length;
+      document.getElementById('opsHeaderBadge').textContent = `${pendingCount} לקנייה`;
+
+      const filtered = currentShopFilter === 'הכל'
+        ? state.shopping
+        : state.shopping.filter(x => x.cat === currentShopFilter);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-2">אין פריטים בקטגוריה זו</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => `
+        <div onclick="toggleShopItem(${item.id})" class="min-h-[50px] flex items-center justify-between gap-2 bg-[#1a2642] border ${item.done ? 'border-[#10b981]/30 opacity-60' : 'border-[#263554]'} rounded-2xl px-3.5 py-2 cursor-pointer tap-btn transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 font-black text-sm ${item.done ? 'bg-[#10b981] border-[#10b981] text-[#052e22]' : 'border-slate-500 bg-[#0b1120]'}">
+              ${item.done ? '✓' : ''}
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate ${item.done ? 'line-through text-slate-400' : 'text-white'}">${escapeHtml(item.text)}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(item.cat)}</div>
+            </div>
+          </div>
+          <button type="button" onclick="deleteShopItem(${item.id}, event)" class="min-w-[36px] min-h-[36px] text-slate-500 hover:text-rose-400 flex items-center justify-center">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function daysBetween(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.max(0, Math.floor((b - a) / (1000 * 60 * 60 * 24)));
+    }
+
+    function resetMaint(id) {
+      const m = state.maintenance.find(x => x.id === id);
+      if (!m) return;
+      m.lastDone = getTodayStr();
+      saveState();
+      renderMaint();
+      showToast('בוצע! מונה הימים אופס להיום 🛠️');
+    }
+
+    function addMaint(e) {
+      if (e) e.preventDefault();
+      const titleInp = document.getElementById('newMaintTitle');
+      const daysInp = document.getElementById('newMaintDays');
+      const title = titleInp.value.trim();
+      const everyDays = parseInt(daysInp.value, 10);
+      if (!title || isNaN(everyDays) || everyDays <= 0) return;
+
+      state.maintenance.push({ id: Date.now(), title, everyDays, lastDone: getTodayStr() });
+      titleInp.value = '';
+      daysInp.value = '';
+      saveState();
+      renderMaint();
+      showToast('משימת תחזוקה נוספה');
+    }
+
+    function deleteMaint(id) {
+      state.maintenance = state.maintenance.filter(x => x.id !== id);
+      saveState();
+      renderMaint();
+    }
+
+    function renderMaint() {
+      const list = document.getElementById('maintList');
+      const today = getTodayStr();
+      list.innerHTML = state.maintenance.map(m => {
+        const passed = daysBetween(m.lastDone, today);
+        const left = m.everyDays - passed;
+        let badgeHtml = `<span class="text-[11px] font-bold bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/30 px-2 py-0.5 rounded-full">בעוד ${left} ימים</span>`;
+        if (left <= 0) {
+          badgeHtml = `<span class="text-[11px] font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/40 px-2 py-0.5 rounded-full animate-pulse">הגיע הזמן!</span>`;
+        } else if (left <= 3) {
+          badgeHtml = `<span class="text-[11px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40 px-2 py-0.5 rounded-full">בעוד ${left} ימים</span>`;
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#1a2642] border ${left <= 0 ? 'border-rose-500/40' : 'border-[#263554]'} rounded-2xl px-3.5 py-2.5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white leading-snug">${escapeHtml(m.title)}</div>
+              <div class="flex items-center gap-2 mt-1">
+                ${badgeHtml}
+                <span class="text-[10px] text-slate-400">כל ${m.everyDays} יום</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="resetMaint(${m.id})" class="min-h-[38px] px-3 bg-[#38bdf8] hover:bg-sky-300 text-[#062436] text-xs font-extrabold rounded-xl tap-btn">בוצע היום</button>
+              <button type="button" onclick="deleteMaint(${m.id})" class="min-w-[34px] min-h-[38px] text-slate-500 hover:text-rose-400 flex items-center justify-center">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================
+    // JSON BACKUP, RESTORE & RESET
+    // =====================================================
+    function openBackupModal() {
+      document.getElementById('backupTextarea').value = JSON.stringify(state, null, 2);
+      resetArmed = false;
+      const btn = document.getElementById('btnResetDefaults');
+      btn.textContent = 'אפס נתונים';
+      btn.className = 'min-h-[38px] px-3.5 bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold rounded-xl tap-btn';
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+
+    function closeBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+
+    function copyBackupJSON() {
+      const ta = document.getElementById('backupTextarea');
+      ta.value = JSON.stringify(state);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('הגיבוי הועתק ללוח! 📋');
+      } catch (e) {
+        navigator.clipboard?.writeText(ta.value);
+        showToast('הגיבוי הועתק ללוח! 📋');
+      }
+    }
+
+    function downloadBackupJSON() {
+      const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `life-os-backup-${getTodayStr()}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('קובץ הגיבוי הורד ⬇️');
+    }
+
+    function restoreBackupJSON() {
+      const raw = document.getElementById('backupTextarea').value.trim();
+      if (!raw) {
+        showToast('הדבק קודם טקסט JSON לשחזור', true);
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        state = {
+          ...def,
+          ...parsed,
+          collapsed: { ...def.collapsed, ...(parsed.collapsed || {}) },
+          finance: { ...def.finance, ...(parsed.finance || {}) }
+        };
+        saveState();
+        applyAccordions();
+        switchTab(state.activeTab || 'all');
+        renderAll();
+        closeBackupModal();
+        showToast('הנתונים שוחזרו בהצלחה! 📥');
+      } catch (e) {
+        showToast('שגיאה: טקסט ה-JSON לא תקין', true);
+      }
+    }
+
+    function copyStandaloneHTML() {
+      const modal = document.getElementById('backupModal');
+      const wasOpen = !modal.classList.contains('hidden');
+      if (wasOpen) modal.classList.add('hidden');
+
+      const bakedState = JSON.stringify(state);
+      let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      fullHtml = fullHtml.replace(
+        /const BAKED_DATA = .*?;/,
+        `const BAKED_DATA = ${JSON.stringify(bakedState)};`
+      );
+
+      if (wasOpen) modal.classList.remove('hidden');
+
+      const ta = document.getElementById('backupTextarea');
+      ta.value = fullHtml;
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('הקוד המלא עם הנתונים שלך הועתק! 📱');
+      } catch (e) {
+        navigator.clipboard?.writeText(fullHtml);
+        showToast('הקוד המלא עם הנתונים שלך הועתק! 📱');
+      }
+    }
+
+    function handleResetDefaults() {
+      const btn = document.getElementById('btnResetDefaults');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = 'לחץ שוב לאישור מחיקה';
+        btn.className = 'min-h-[38px] px-3.5 bg-rose-600 text-white text-xs font-extrabold rounded-xl tap-btn';
+        return;
+      }
+      state = getDefaultState();
+      saveState();
+      applyAccordions();
+      switchTab('all');
+      renderAll();
+      closeBackupModal();
+      showToast('המערכת אופסה לברירת המחדל');
+    }
+
+    function renderAll() {
+      renderHabits();
+      renderFinance();
+      renderShopping();
+      renderMaint();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateClock();
+      setInterval(updateClock, 1000);
+      applyAccordions();
+      switchTab(state.activeTab || 'all');
+      renderAll();
+    });
+  </script>
+</body>
+</html>
